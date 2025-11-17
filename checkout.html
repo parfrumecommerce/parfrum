@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - PARFRUM</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <span><i class="fas fa-phone-alt"></i> +591 63451535</span>
+                <span><i class="fas fa-envelope"></i> info@parfrum.com</span>
+            </div>
+            <div class="top-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-spa"></i>
+                    <span>PARFRUM</span>
+                </a>
+
+                <div class="header-actions">
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <div class="user-welcome">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <span class="user-label">Hola,</span>
+                                <span class="user-name" id="userName"></span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Steps -->
+    <section class="checkout-steps">
+        <div class="container">
+            <div class="steps-wrapper">
+                <div class="step active">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Carrito</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step active">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Pago</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Confirmación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Main -->
+    <section class="checkout-main">
+        <div class="container">
+            <div class="checkout-grid">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2><i class="fas fa-receipt"></i> Resumen del Pedido</h2>
+                    <div class="order-items" id="orderItems">
+                        <!-- Items loaded by JS -->
+                    </div>
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotalAmount">Bs. 0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Envío:</span>
+                            <span id="shippingAmount">Bs. 15.00</span>
+                        </div>
+                        <div class="total-row final-total">
+                            <span>Total:</span>
+                            <span id="totalAmount">Bs. 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-section">
+                    <h2><i class="fas fa-wallet"></i> Método de Pago</h2>
+                    
+                    <div class="payment-methods">
+                        <!-- Tarjeta -->
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div class="payment-icon card-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Tarjeta de Crédito/Débito</h3>
+                                    <p>Paga de forma segura con tu tarjeta</p>
+                                </div>
+                            </div>
+                            <button class="btn-payment" onclick="showCardMessage()">
+                                <i class="fas fa-credit-card"></i> Pagar con Tarjeta
+                            </button>
+                        </div>
+
+                        <!-- QR -->
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div class="payment-icon qr-icon">
+                                    <i class="fas fa-qrcode"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Código QR</h3>
+                                    <p>Escanea para pagar al instante</p>
+                                </div>
+                            </div>
+                            <button class="btn-payment btn-qr" onclick="showQRMessage()">
+                                <i class="fas fa-qrcode"></i> Generar Código QR
+                            </button>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="payment-card featured">
+                            <div class="featured-badge">
+                                <i class="fas fa-star"></i> Recomendado
+                            </div>
+                            <div class="payment-header">
+                                <div class="payment-icon whatsapp-icon">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Pedir por WhatsApp</h3>
+                                    <p>Completa tu pedido directamente por WhatsApp</p>
+                                </div>
+                            </div>
+                            <button class="btn-payment btn-whatsapp" onclick="orderViaWhatsApp()">
+                                <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="payment-security">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Transacciones 100% seguras. Tu información está protegida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sobre PARFRUM</h3>
+                    <p>Tu perfumería online de confianza.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Santa Cruz, Bolivia</li>
+                        <li><i class="fas fa-phone"></i> +591 63451535</li>
+                        <li><i class="fas fa-envelope"></i> info@parfrum.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PARFRUM. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://haubuayypogpafvyinne.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhdWJ1YXl5cG9ncGFmdnlpbm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU4NzU1MjEsImV4cCI6MjA3MTQ1MTUyMX0.vNVCJE79T7ukHWVT54dzRHTSGuSya8bY-2yjZTm9ur0'
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey)
+    </script>
+    <script src="app.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARFRUM - Tu Perfumería Online</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-left">
+                <span><i class="fas fa-phone-alt"></i> +591 63451535</span>
+                <span><i class="fas fa-envelope"></i> info@parfrum.com</span>
+            </div>
+            <div class="top-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-spa"></i>
+                    <span>PARFRUM</span>
+                </a>
+
+                <form class="search-box" onsubmit="return false;">
+                    <input type="text" placeholder="Buscar perfumes..." id="searchHeader">
+                    <button type="button"><i class="fas fa-search"></i></button>
+                </form>
+
+                <div class="header-actions">
+                    <div class="auth-btns" id="authBtns">
+                        <a href="login.html" class="btn-login">
+                            <i class="fas fa-user"></i>
+                            <span>Ingresar</span>
+                        </a>
+                        <a href="registro.html" class="btn-register">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Registro</span>
+                        </a>
+                    </div>
+
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <div class="user-welcome">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <span class="user-label">Hola,</span>
+                                <span class="user-name" id="userName"></span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+
+                    <button class="cart-btn" onclick="openCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                        <div class="cart-text">
+                            <span>Carrito</span>
+                            <span class="cart-total" id="cartTotal">Bs. 0</span>
+                        </div>
+                    </button>
+                </div>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="productos.html?cat=all">Todos</a></li>
+                <li><a href="productos.html?cat=mujer">Mujer</a></li>
+                <li><a href="productos.html?cat=hombre">Hombre</a></li>
+                <li><a href="productos.html?cat=unisex">Unisex</a></li>
+                <li><a href="productos.html?cat=sets">Sets</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">Nueva Colección</span>
+            <h1 class="hero-title">Descubre tu<br>Fragancia Perfecta</h1>
+            <p class="hero-desc">Las mejores marcas y fragancias exclusivas</p>
+            <a href="productos.html" class="btn-hero">
+                Explorar Productos
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Banner Info -->
+    <section class="info-banner">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div>
+                        <h3>Envío Gratis</h3>
+                        <p>En compras mayores a Bs. 200</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h3>100% Original</h3>
+                        <p>Productos garantizados</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <h3>Atención 24/7</h3>
+                        <p>Siempre disponibles</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-gift"></i>
+                    <div>
+                        <h3>Regalos Especiales</h3>
+                        <p>En cada compra</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Categorías</h2>
+                <a href="productos.html" class="link-view-all">Ver todo <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="categories-grid">
+                <a href="productos.html?cat=mujer" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>Para Mujer</h3>
+                    <p>Fragancias femeninas</p>
+                </a>
+
+                <a href="productos.html?cat=hombre" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3>Para Hombre</h3>
+                    <p>Fragancias masculinas</p>
+                </a>
+
+                <a href="productos.html?cat=unisex" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Unisex</h3>
+                    <p>Para todos</p>
+                </a>
+
+                <a href="productos.html?cat=sets" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Sets de Regalo</h3>
+                    <p>Combos especiales</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegirnos?</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Autenticidad</h3>
+                    <p>Todos nuestros perfumes son 100% originales</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Calidad Premium</h3>
+                    <p>Las mejores marcas del mercado</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Envío Rápido</h3>
+                    <p>Entrega en 24-48 horas</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Pago Seguro</h3>
+                    <p>Transacciones protegidas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sobre PARFRUM</h3>
+                    <p>Tu perfumería online de confianza. Fragancias exclusivas y originales.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="#ofertas">Ofertas</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="productos.html?cat=mujer">Mujer</a></li>
+                        <li><a href="productos.html?cat=hombre">Hombre</a></li>
+                        <li><a href="productos.html?cat=unisex">Unisex</a></li>
+                        <li><a href="productos.html?cat=sets">Sets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Santa Cruz, Bolivia</li>
+                        <li><i class="fas fa-phone"></i> +591 63451535</li>
+                        <li><i class="fas fa-envelope"></i> info@parfrum.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PARFRUM. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Mi Carrito</h3>
+            <button class="btn-close-cart" onclick="closeCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Tu carrito está vacío</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-info">
+                <span>Total:</span>
+                <span id="cartSidebarTotal">Bs. 0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="goToCheckout()">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://haubuayypogpafvyinne.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhdWJ1YXl5cG9ncGFmdnlpbm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU4NzU1MjEsImV4cCI6MjA3MTQ1MTUyMX0.vNVCJE79T7ukHWVT54dzRHTSGuSya8bY-2yjZTm9ur0'
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey)
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
